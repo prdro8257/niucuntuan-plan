@@ -716,8 +716,6 @@ a.nav-step:hover { color: var(--gold-deep); background: var(--gold-light); }
 .ld-task > div { margin: 4px 0 8px; padding: 10px 13px; border-radius: 6px; background: #f4f7fb; }
 .ld-task p, .ld-copy, .ld-agenda p { margin: 4px 0 8px; }
 .ld-action { border: 1px solid #c8d7ee; background: white; color: #28538b; padding: 5px 10px; border-radius: 5px; font-size: 13px; }
-.ld-line { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 7px; }
-.ld-line span { font-size: 12px; color: var(--ld-blue); background: #edf3fe; padding: 2px 6px; border-radius: 4px; }
 .ld-agenda > div { display: grid; grid-template-columns: 55px 1fr; gap: 10px; padding: 12px 0; border-top: 1px solid #e1e8ef; }
 .ld-agenda h5 { margin: 0; }
 @media (max-width:1050px) {
@@ -1169,7 +1167,7 @@ THE SOFTWARE.
     const local = sel => desk.querySelector(sel);
     const navGroups = [
       ['经营看板', [['overview','经营总览','i-local'],['stores','门店销售','i-store'],['team','员工跟进','i-trust']]],
-      ['业务现场', [['live','双账号直播','i-live'],['ship','跨境履约','i-ship'],['tasks','经营待办','i-order']]],
+      ['业务现场', [['ship','跨境履约','i-ship'],['tasks','经营待办','i-order']]],
       ['我的日程', [['calendar','个人安排','i-chat'],['signals','外界信号','i-book']]]
     ];
     const routes = Object.fromEntries(navGroups.flatMap(([, entries]) => entries.map(([id, name]) => [id, name])));
@@ -1200,10 +1198,6 @@ THE SOFTWARE.
       ['19:30','直播','山西场开播，留意直邮提问','母亲在山西直播，您协助确认新西兰端的货源与发货问题。'],
       ['20:30','亲友','给家人回电话','家人在群里约了通话，晚场交接后留出十五分钟。'],
       ['21:15','个人','整理明天走访工厂的问题','把今天没确认的产品批次和供货问题放进走访笔记。']
-    ];
-    const sessions = [
-      {name:'新西兰选品场',host:'李总账号',time:'10:00–11:10',status:'已下播',topic:'工厂选品与两款产品的规格对比',info:'16 条商品咨询中有 2 条需要店员跟进。下次备稿可以直接用顾客反复问到的规格差异。',tasks:['reply']},
-      {name:'山西门店晚场',host:'母亲账号',time:'19:30 开播',status:'待开播',topic:'熟客答疑与新西兰直邮',info:'开播前确认可售规格和货源凭据。晚场结束后，按提问账号整理待回复咨询，交给门店接手。',tasks:['stock','source']}
     ];
     const fulfilment = [
       {ref:'NZ-1202-08',step:'待出库',issue:'顾客申请改址',task:'addr'},
@@ -1303,9 +1297,6 @@ THE SOFTWARE.
       const tabs=`<div class="ld-filters" role="group" aria-label="待办筛选">${filters.map(([id,label,count])=>`<button type="button" data-task-filter="${id}" aria-pressed="${state.taskFilter===id}">${label} ${count}</button>`).join('')}</div>`;
       return tabs+panel('今日经营待办',list.map(taskRow).join('')||'<p class="ld-note">当前筛选下没有事项。</p>');
     }
-    function liveView() {
-      return sessions.map(s=>panel(s.name,`<div class="ld-line"><time>${s.time}</time><b>${s.host}</b><span>${s.status}</span></div><h5>${s.topic}</h5><p class="ld-copy">${s.info}</p>${s.tasks.map(id=>taskRow(target(id))).join('')}`)).join('');
-    }
     function shipView() {
       return fulfilment.map(item=>panel(item.issue,`<p class="ld-copy">示例单号 ${item.ref}　·　${item.step}</p>${taskRow(target(item.task))}`)).join('');
     }
@@ -1315,8 +1306,8 @@ THE SOFTWARE.
     function signalView() {
       return signals.map(([type,title,body])=>panel(type,`<h5>${title}</h5><p class="ld-copy">${body}</p>`)).join('');
     }
-    const pages={overview,stores:storeView,team:teamView,live:liveView,ship:shipView,tasks:taskView,calendar:calendarView,signals:signalView};
-    const captions={live:'按快手账号交接选品、备稿和下播后的咨询。',ship:'从截单前改址到收货回访，先看需要人跟进的订单。',tasks:'按北京时间排列，展开一项即可看负责人和下一步。',calendar:'经营、直播和亲友约定放在同一天里看。',signals:'把需要核实的信息留下来，供您做判断。'};
+    const pages={overview,stores:storeView,team:teamView,ship:shipView,tasks:taskView,calendar:calendarView,signals:signalView};
+    const captions={ship:'从截单前改址到收货回访，先看需要人跟进的订单。',tasks:'按北京时间排列，展开一项即可看负责人和下一步。',calendar:'经营、直播和亲友约定放在同一天里看。',signals:'把需要核实的信息留下来，供您做判断。'};
     function render() {
       const salesView=['overview','stores','team'].includes(state.view);
       local('#ld-view-title').textContent=routes[state.view];
